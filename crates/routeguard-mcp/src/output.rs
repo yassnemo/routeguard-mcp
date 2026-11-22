@@ -54,6 +54,7 @@ where
 
 pub(crate) fn result(value: Value) -> Result<CallToolResult, ErrorData> {
     let _span = tracing::info_span!("scan_stage", stage = "serialization").entered();
+    let started = std::time::Instant::now();
     // rmcp includes both structured content and a legacy text representation.
     if value.to_string().len() > 32_000 {
         return Err(ErrorData::internal_error(
@@ -61,7 +62,13 @@ pub(crate) fn result(value: Value) -> Result<CallToolResult, ErrorData> {
             None,
         ));
     }
-    Ok(CallToolResult::structured(value))
+    let result = CallToolResult::structured(value);
+    tracing::debug!(
+        stage = "serialization",
+        duration_us = started.elapsed().as_micros(),
+        "stage completed"
+    );
+    Ok(result)
 }
 
 // A row that cannot fit is skipped with an explicit counter and a usable cursor.

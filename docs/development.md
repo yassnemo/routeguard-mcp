@@ -15,7 +15,7 @@ cargo run --locked --release -p routeguard-eval -- benchmark
 
 ## Configuration precedence
 
-The CLI scan argument or MCP project input chooses the directory containing `routeguard.toml`. In that file, `project.root` can narrow the scan to a child directory. It is also the base for inventory, exclusions and sitemap paths. Explicit invocation overrides take precedence over TOML, then literal Astro settings apply for framework-specific defaults including base and slash style. CLI output and failure thresholds are process flags.
+The CLI scan argument or MCP project input chooses the directory containing `routeguard.toml`. In that file, `project.root` can narrow the scan to a child directory. It is also the base for inventory, exclusions and sitemap paths. CLI `--framework`, `--sitemap`, `--no-sitemap`, and `--no-potential` and their MCP equivalents take precedence over TOML. Literal Astro settings apply for framework-specific defaults including base and slash style. CLI output and failure thresholds are process flags.
 
 ## Fixture evaluation
 

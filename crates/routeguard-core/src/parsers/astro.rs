@@ -51,6 +51,27 @@ impl AstroParser {
         };
         let mut out = Extracted::default();
         let positions = Positions::new(source);
+        if tree.root_node().has_error() {
+            let mut node = tree.root_node();
+            while !node.is_error() && !node.is_missing() {
+                let mut cursor = node.walk();
+                let Some(error) = node
+                    .children(&mut cursor)
+                    .find(|child| child.has_error() || child.is_missing())
+                else {
+                    break;
+                };
+                node = error;
+            }
+            return Ok(Extracted {
+                issues: vec![Issue {
+                    location: positions.at(file, node.start_byte(), node.end_byte()),
+                    extractor: Extractor::Astro,
+                    kind: IssueKind::AstroSyntax,
+                }],
+                ..Extracted::default()
+            });
+        }
         let mut tags = Vec::new();
         let mut stack = vec![tree.root_node()];
         while let Some(node) = stack.pop() {
@@ -68,13 +89,19 @@ impl AstroParser {
                 });
             }
             match node.kind() {
-                "frontmatter_js_block" => out.merge(js::parse(
-                    file,
-                    source,
-                    node.start_byte(),
-                    node.end_byte(),
-                    SourceType::ts(),
-                )),
+                "frontmatter_js_block" => {
+                    let frontmatter = js::parse(
+                        file,
+                        source,
+                        node.start_byte(),
+                        node.end_byte(),
+                        SourceType::ts(),
+                    );
+                    if !frontmatter.issues.is_empty() {
+                        return Ok(frontmatter);
+                    }
+                    out.merge(frontmatter);
+                }
                 "script_element" => {
                     if let Some(script) = child(node, "raw_text") {
                         let external_type = child(node, "start_tag").is_some_and(|tag| {
