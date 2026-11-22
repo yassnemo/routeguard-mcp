@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "routeguard": {
+      "type": "stdio",
+      "command": "D:/Projects/routeguard-mcp/target/release/routeguard.exe",
+      "args": ["mcp", "--root", "D:/Projects/routeguard-mcp/tests/fixtures"]
+    }
+  }
+}
