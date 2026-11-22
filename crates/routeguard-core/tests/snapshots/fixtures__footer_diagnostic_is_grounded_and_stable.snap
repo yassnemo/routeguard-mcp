@@ -1,0 +1,45 @@
+---
+source: crates/routeguard-core/tests/fixtures.rs
+expression: scan.diagnostics
+---
+[
+  {
+    "id": "RG001-151b01135abbd0c5",
+    "rule_code": "RG001",
+    "severity": "error",
+    "status": "confirmed",
+    "message": "Internal destination has no matching route.",
+    "evidence": [
+      {
+        "kind": "observed_fact",
+        "extractor": "astro",
+        "detail": "The indicated source record was observed during this scan.",
+        "target": "/missing",
+        "related_locations": []
+      },
+      {
+        "kind": "analysis_result",
+        "extractor": "astro",
+        "detail": "The static destination matched neither an inventoried route nor a public asset or applicable dynamic pattern.",
+        "target": "/missing",
+        "related_locations": []
+      }
+    ],
+    "source_location": {
+      "file": "src/components/Footer.astro",
+      "line": 2,
+      "column": 6,
+      "byte_start": 14,
+      "byte_end": 29
+    },
+    "suggested_fixes": [
+      {
+        "description": "Verify the destination against the project's routes and correct the reference or add the intended route.",
+        "affected_file": "src/components/Footer.astro",
+        "proposed_action": "review_source",
+        "evidence": "The static destination matched neither an inventoried route nor a public asset or applicable dynamic pattern.",
+        "confidence_category": "confirmed"
+      }
+    ]
+  }
+]

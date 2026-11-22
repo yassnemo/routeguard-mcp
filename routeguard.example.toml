@@ -1,0 +1,30 @@
+[project]
+framework = "auto"
+root = "."
+# base_path = "/" # explicit deployment override for Astro's base
+
+[scan]
+respect_gitignore = true
+include_hidden = false
+max_file_size_kb = 1024
+max_files = 50000
+
+[scan.exclude]
+patterns = ["node_modules/**", "dist/**", ".astro/**", ".git/**", "coverage/**"]
+
+[routes]
+trailing_slash = "framework"
+include_dynamic = true
+
+[sitemap]
+enabled = true
+path = ""
+exclude_routes = []
+
+[diagnostics]
+include_potential = true
+max_results = 100
+
+[security]
+allow_network = false
+allow_outside_root = false

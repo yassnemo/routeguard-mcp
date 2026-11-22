@@ -1,0 +1,6 @@
+---
+const slug = Astro.url.searchParams.get('item');
+---
+<a href={'/blog/' + slug}>Blog</a>
+<a href="/blog/possibly-generated">A runtime route</a>
+<a href="/known/café">Known path</a>

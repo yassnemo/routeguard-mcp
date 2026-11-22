@@ -1,0 +1,6 @@
+---
+export async function getStaticPaths() {
+  return (await fetch("https://example.test/api")).json();
+}
+---
+<p>Blog article</p>

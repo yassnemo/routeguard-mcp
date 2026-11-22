@@ -1,0 +1,9 @@
+---
+const enabled = true;
+---
+<html lang="en"><body><nav>
+  <!-- <a href="/ignored">Ignored</a> -->
+  {enabled && <a href={'/about'}>About</a>}
+  <a href="/book.pdf">Book</a>
+  <a href="#main">Content</a>
+</nav><main id="main">Home</main></body></html>

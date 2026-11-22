@@ -1,0 +1,187 @@
+[
+  {
+    "fixture_id": "astro-valid",
+    "expected_diagnostic_count": 0,
+    "expected_rule_codes": [],
+    "expected_statuses": [],
+    "expected_source_locations": []
+  },
+  {
+    "fixture_id": "astro-broken-links",
+    "expected_diagnostic_count": 1,
+    "expected_rule_codes": [
+      "RG001"
+    ],
+    "expected_statuses": [
+      "confirmed"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG001",
+        "status": "confirmed",
+        "file": "src/components/Footer.astro",
+        "line": 2
+      }
+    ]
+  },
+  {
+    "fixture_id": "astro-dynamic",
+    "expected_diagnostic_count": 2,
+    "expected_rule_codes": [
+      "RG002"
+    ],
+    "expected_statuses": [
+      "unresolved"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG002",
+        "status": "unresolved",
+        "file": "src/pages/index.astro",
+        "line": 4
+      },
+      {
+        "rule_code": "RG002",
+        "status": "unresolved",
+        "file": "src/pages/index.astro",
+        "line": 5
+      }
+    ]
+  },
+  {
+    "fixture_id": "astro-sitemap",
+    "expected_diagnostic_count": 2,
+    "expected_rule_codes": [
+      "RG003",
+      "RG004"
+    ],
+    "expected_statuses": [
+      "confirmed"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG003",
+        "status": "confirmed",
+        "file": "public/sitemap.xml",
+        "line": null
+      },
+      {
+        "rule_code": "RG004",
+        "status": "confirmed",
+        "file": "public/sitemap.xml",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "fixture_id": "astro-components",
+    "expected_diagnostic_count": 0,
+    "expected_rule_codes": [],
+    "expected_statuses": [],
+    "expected_source_locations": []
+  },
+  {
+    "fixture_id": "astro-edge-cases/invalid-syntax",
+    "expected_diagnostic_count": 1,
+    "expected_rule_codes": [
+      "RG008"
+    ],
+    "expected_statuses": [
+      "unresolved"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG008",
+        "status": "unresolved",
+        "file": "src/pages/index.astro",
+        "line": null
+      }
+    ]
+  },
+  {
+    "fixture_id": "astro-edge-cases/external",
+    "expected_diagnostic_count": 1,
+    "expected_rule_codes": [
+      "RG007"
+    ],
+    "expected_statuses": [
+      "confirmed"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG007",
+        "status": "confirmed",
+        "file": "src/pages/index.astro",
+        "line": 5
+      }
+    ]
+  },
+  {
+    "fixture_id": "astro-edge-cases/duplicate",
+    "expected_diagnostic_count": 3,
+    "expected_rule_codes": [
+      "RG005",
+      "RG006"
+    ],
+    "expected_statuses": [
+      "confirmed",
+      "potential"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG006",
+        "status": "confirmed",
+        "file": "src/pages/about.astro",
+        "line": null
+      },
+      {
+        "rule_code": "RG005",
+        "status": "potential",
+        "file": "src/pages/about.astro",
+        "line": null
+      },
+      {
+        "rule_code": "RG005",
+        "status": "potential",
+        "file": "src/pages/about/index.astro",
+        "line": null
+      }
+    ]
+  },
+  {
+    "fixture_id": "astro-edge-cases/malformed-sitemap",
+    "expected_diagnostic_count": 1,
+    "expected_rule_codes": [
+      "RG008"
+    ],
+    "expected_statuses": [
+      "unresolved"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG008",
+        "status": "unresolved",
+        "file": "sitemap.xml",
+        "line": null
+      }
+    ]
+  },
+  {
+    "fixture_id": "astro-edge-cases/base",
+    "expected_diagnostic_count": 1,
+    "expected_rule_codes": [
+      "RG001"
+    ],
+    "expected_statuses": [
+      "confirmed"
+    ],
+    "expected_source_locations": [
+      {
+        "rule_code": "RG001",
+        "status": "confirmed",
+        "file": "website/pages/index.astro",
+        "line": 3
+      }
+    ]
+  }
+]
