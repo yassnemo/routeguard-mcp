@@ -21,7 +21,7 @@ The CLI scan argument or MCP project input chooses the directory containing `rou
 
 Ground truth is in [astro.json](../evaluations/ground_truth/astro.json). Matching consumes one finding per annotation using rule code, status, file and optionally line, with exact lines matched first. Unmatched emitted findings are false positives and unmatched annotations are false negatives. Precision, recall and F1 are reported separately for confirmed, potential and unresolved findings. Undefined ratios are null. Fixture scores measure this dataset only.
 
-The benchmark generates 50, 500 and 1,500 route projects with local links and a shared Astro component. Each size gets a warm-up followed by five measured scans by default. The release runner reports median CPU and filesystem wall-clock stage durations in microseconds. Core timing covers discovery, parsing, normalization, resolution, sitemap parsing, graph construction and rules. Serialization is traced at the transport boundary with `RUST_LOG=routeguard_cli=debug,routeguard_mcp=debug`.
+The benchmark generates 50, 500 and 1,500 route projects with local links and a shared Astro component. Each size gets a warm-up followed by five measured scans by default. The release runner reports median elapsed stage durations in microseconds. Core timing covers discovery, parsing, normalization, resolution, sitemap parsing, graph construction and rules. Serialization is traced at the transport boundary with `RUST_LOG=routeguard_cli=debug,routeguard_mcp=debug`. See the [recorded Windows benchmark](../evaluations/reports/windows-x86_64.md).
 
 ## Packages
 

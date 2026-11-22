@@ -51,6 +51,7 @@ pub(crate) fn run(routes: Option<u32>, iterations: u32) -> anyhow::Result<()> {
             warmup.summary.routes == count as usize && warmup.diagnostics.is_empty(),
             "benchmark fixture is invalid"
         );
+        drop(warmup);
         let mut stages: BTreeMap<String, Vec<u64>> = BTreeMap::new();
         let mut totals = Vec::new();
         for _ in 0..iterations {
