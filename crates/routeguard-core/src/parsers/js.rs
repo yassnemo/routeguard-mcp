@@ -39,7 +39,7 @@ pub(super) fn object_field<'a>(
         let ObjectPropertyKind::ObjectProperty(prop) = item else {
             return None;
         };
-        if prop.computed {
+        if prop.key.is_computed() {
             return None;
         }
         if prop
@@ -77,7 +77,7 @@ fn static_paths(expr: &Expression<'_>) -> Option<StaticPaths> {
                     let ObjectPropertyKind::ObjectProperty(property) = item else {
                         return None;
                     };
-                    if property.computed || property.method {
+                    if property.key.is_computed() || property.method {
                         return None;
                     }
                     let name = property.key.static_name()?.as_str()?.to_owned();
@@ -330,7 +330,12 @@ mod tests {
             r#"
             import Card from './Card.astro';
             const message = "/unrelated";
-            const nav = [{ href: "/menu" }];
+            const nav = [
+                { href: "/menu" },
+                { "to": "/quoted" },
+                { ["href"]: "/computed" },
+                { href: "/ambiguous", [key]: "/override" }
+            ];
             const jsx = <><a href="/one&amp;x"/><NavLink to={`/blog/${slug}`}/></>;
         "#,
         );
@@ -344,7 +349,12 @@ mod tests {
                 .into_iter()
                 .map(|link| link.value)
                 .collect::<Vec<_>>(),
-            vec![Some("/menu".into()), Some("/one&x".into()), None]
+            vec![
+                Some("/menu".into()),
+                Some("/quoted".into()),
+                Some("/one&x".into()),
+                None
+            ]
         );
     }
 }
