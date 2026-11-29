@@ -24,7 +24,7 @@ oxc_allocator = "0.159"
 oxc_ast = "0.159"
 oxc_ast_visit = "0.159"
 oxc_parser = "0.159"
-oxc_span = "0.159"
+oxc_span = "0.160"
 percent-encoding = "2.3"
 petgraph = { version = "0.8", default-features = false, features = ["std"] }
 quick-xml = "0.42"
