@@ -2,6 +2,8 @@
 
 RouteGuard is a read-only Rust CLI and stdio MCP server for checking Astro routes, navigation, and local XML sitemaps. Both interfaces use the same deterministic analysis engine.
 
+Download a prebuilt binary for Windows, Linux, or macOS and follow the [binary quick start](docs/quick-start.md). [GitHub Releases](https://github.com/yassnemo/routeguard-mcp/releases)
+
 ## Build and run
 
 Use stable Rust (1.98 or later) and a native C toolchain for Tree-sitter.

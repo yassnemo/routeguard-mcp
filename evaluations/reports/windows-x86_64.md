@@ -32,4 +32,4 @@ Formatting, strict Clippy, all 28 Windows tests, Rustdoc, the release build, dep
 
 The Windows GNU ZIP was extracted and its executable passed the valid Astro fixture scan. Its SHA-256 was `200b062fda6ed7299db32c8eb5dc88c55660ca96b2388423f6e49f08334cb774`.
 
-Native Windows MSVC, Linux, and macOS checks remain pending on the GitHub Actions matrix.
+The GitHub Actions matrix also passed on native Windows MSVC, Linux x64, macOS Intel, and macOS Apple silicon. [GitHub Actions run](https://github.com/yassnemo/routeguard-mcp/actions/runs/45049448405)

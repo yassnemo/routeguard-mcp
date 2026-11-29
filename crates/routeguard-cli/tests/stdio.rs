@@ -12,6 +12,12 @@ fn fixtures() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures")
 }
 
+fn routeguard_binary() -> PathBuf {
+    std::env::var_os("ROUTEGUARD_TEST_BINARY")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_BIN_EXE_routeguard")))
+}
+
 struct Client {
     child: Child,
     stdin: Option<ChildStdin>,
@@ -21,7 +27,7 @@ struct Client {
 
 impl Client {
     fn start(root: &Path) -> Self {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_routeguard"))
+        let mut child = Command::new(routeguard_binary())
             .args(["mcp", "--root"])
             .arg(root)
             .env("RUST_LOG", "routeguard_core=debug")
@@ -124,7 +130,7 @@ fn stdio_tools_schemas_security_and_cli_agree() {
             "string"
         );
     }
-    let cli = Command::new(env!("CARGO_BIN_EXE_routeguard"))
+    let cli = Command::new(routeguard_binary())
         .arg("scan")
         .arg(fixtures().join("astro-broken-links"))
         .args(["--format", "json", "--fail-on", "error"])
@@ -132,6 +138,11 @@ fn stdio_tools_schemas_security_and_cli_agree() {
         .unwrap();
     assert_eq!(cli.status.code(), Some(1));
     let report: Value = serde_json::from_slice(&cli.stdout).unwrap();
+    assert_eq!(report["diagnostics"][0]["rule_code"], "RG001");
+    assert_eq!(
+        report["diagnostics"][0]["evidence"][0]["target"],
+        "/missing"
+    );
     let scan = client.call("scan_project", json!({"project_path":"astro-broken-links"}));
     let scan = structured(&scan);
     assert_eq!(scan["diagnostics"]["items"], report["diagnostics"]);
@@ -213,7 +224,7 @@ fn pages_findings_and_bounds_stdout() {
 
 #[test]
 fn cli_reports_execution_failure_on_stderr_with_code_two() {
-    let output = Command::new(env!("CARGO_BIN_EXE_routeguard"))
+    let output = Command::new(routeguard_binary())
         .args(["scan", "a-path-that-does-not-exist", "--format", "json"])
         .output()
         .unwrap();

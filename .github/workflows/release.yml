@@ -45,6 +45,13 @@ jobs:
         shell: bash
       - run: ./scripts/package.ps1 -Target $env:ROUTEGUARD_TARGET -Tag $env:GITHUB_REF_NAME
         shell: pwsh
+      - name: Verify CLI and MCP from the archive
+        shell: pwsh
+        run: |
+          $exe = if ($IsWindows) { 'routeguard.exe' } else { 'routeguard' }
+          $archiveDir = "target/packages/verified-routeguard-$env:GITHUB_REF_NAME-$env:ROUTEGUARD_TARGET"
+          $env:ROUTEGUARD_TEST_BINARY = (Resolve-Path (Join-Path $archiveDir $exe)).Path
+          cargo test --locked --release -p routeguard-cli --target $env:ROUTEGUARD_TARGET --test stdio
       - uses: actions/upload-artifact@v7
         with:
           name: routeguard-${{ matrix.target }}
@@ -70,4 +77,8 @@ jobs:
         run: |
           cd release
           sha256sum --check ./*.sha256
-          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes ./*
+          quick_start="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/quick-start.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "RouteGuard $GITHUB_REF_NAME" \
+            --notes "Download the archive and SHA-256 checksum for your platform. Follow the [binary quick start]($quick_start) to run RouteGuard and connect an MCP client." \
+            ./*

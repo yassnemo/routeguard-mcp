@@ -26,8 +26,25 @@ $assets = Join-Path $base 'assets'
 $stage = Join-Path $base $name
 New-Item -ItemType Directory -Force -Path $assets, $stage | Out-Null
 Copy-Item -LiteralPath $binary -Destination $stage -Force
-foreach ($file in 'LICENSE-MIT', 'LICENSE-APACHE', 'README.md', 'routeguard.example.toml') {
-    Copy-Item -LiteralPath (Join-Path $repo $file) -Destination $stage -Force
+$packageFiles = @(
+    'LICENSE-MIT'
+    'LICENSE-APACHE'
+    'README.md'
+    'routeguard.example.toml'
+    'docs/architecture.md'
+    'docs/data-model.md'
+    'docs/development.md'
+    'docs/limitations.md'
+    'docs/mcp.md'
+    'docs/quick-start.md'
+    'docs/rules.md'
+    'evaluations/ground_truth/astro.json'
+    'evaluations/reports/windows-x86_64.md'
+)
+foreach ($file in $packageFiles) {
+    $destination = Join-Path $stage $file
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+    Copy-Item -LiteralPath (Join-Path $repo $file) -Destination $destination -Force
 }
 if (-not $windows) {
     & chmod +x (Join-Path $stage $exe)
@@ -52,6 +69,8 @@ if ($windows) {
     & tar -xzf $archive -C $verify
     if ($LASTEXITCODE -ne 0) { throw 'Could not unpack release archive' }
 }
+$missing = $packageFiles | Where-Object { -not (Test-Path -LiteralPath (Join-Path $verify $_) -PathType Leaf) }
+if ($missing) { throw ('Unpacked archive is missing: ' + ($missing -join ', ')) }
 $packaged = Join-Path $verify $exe
 if ((& $packaged --version) -ne $expected -or $LASTEXITCODE -ne 0) {
     throw 'Unpacked executable failed the version check'

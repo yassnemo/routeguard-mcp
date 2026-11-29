@@ -25,6 +25,6 @@ The benchmark generates 50, 500 and 1,500 route projects with local links and a 
 
 ## Packages
 
-CI tests and builds on the OS and architecture in each matrix entry. Dispatch the Release packages workflow on a version tag to validate, package, checksum, and run the unpacked executable on a fixture. The workflow publishes only when dispatched with its `publish` input enabled. Dry-run packaging locally with `scripts/package.ps1` after building the selected target.
+CI tests and builds on the OS and architecture in each matrix entry. Dispatch the Release packages workflow on a version tag to validate, package, and checksum the archives. The workflow reruns the CLI and MCP stdio integration tests against each unpacked executable. It publishes only when dispatched with its `publish` input enabled. Dry-run packaging locally with `scripts/package.ps1` after building the selected target. To verify the extracted binary, set `ROUTEGUARD_TEST_BINARY` to its absolute path and run `cargo test --locked -p routeguard-cli --test stdio`.
 
 Inspect publishable file lists with `cargo package --list -p routeguard-core`, `cargo package --list -p routeguard-mcp`, and `cargo package --list -p routeguard-cli`. Registry publication would proceed in that order.
