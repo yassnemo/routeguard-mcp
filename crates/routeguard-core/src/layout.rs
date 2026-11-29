@@ -76,7 +76,7 @@ fn apply_ast(layout: &mut Layout, file: &str, text: &str) -> Option<()> {
         let ObjectPropertyKind::ObjectProperty(property) = property else {
             return None;
         };
-        if property.computed || property.method {
+        if property.key.is_computed() || property.method {
             return None;
         }
         let name = property.key.static_name()?;
